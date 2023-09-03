@@ -1,6 +1,3 @@
-**Tutorial on the spVC based on simulation studies**
-***
-
 # Load & Install Packages
 
 ```{r}
@@ -63,6 +60,9 @@ Tr.cell <- TriMesh(mouse.cerebellum.boundary, n = 2)
 V <- as.matrix(Tr.cell$V)
 Tr <- as.matrix(Tr.cell$Tr)
 ```
+<img src="https://github.com/shanyu-stat/spVC/assets/105597533/eb37f12c-3c91-4822-80ca-67349925c97f" width="40%" >
+<img src="https://github.com/shanyu-stat/spVC/assets/105597533/0096ced6-5b6e-4ac1-bc03-a80c7c004c99" width="40%" >
+
 
 # Fit the models and detect spatially varying genes
 
@@ -72,24 +72,20 @@ res.model1 <- test.spVC(Y = sample, X = X, S, V, Tr,
 simu.results <- res.model1
 ```
 
-Now let us check the results.
+Now, let us check the results.
 
 ```{r}
 data(simu.results)
 names(simu.results)
 ```
 
-Results for Model $$
-g\{\mu(\boldsymbol{x}_i, \boldsymbol{s}_i)\} = \log\ell_i + \beta_0 + \gamma_0(\boldsymbol{s}_i) + \sum_{j=1}^{p} x_{ij}\beta_j.
-$$
+Results for Model $g(\mu(x_i, s_i)) = \log\ell_i + \beta_0 + \gamma_0(s_i) + \sum_j x_{ij}\beta_j$.
 
 ```{r}
 simu.results$results.constant$gene1
 ```
 
-We consider 14868 genes (with significant spatial effect and constant effects of the explanatory variables) for the Model $$
-g\{\mu(\boldsymbol{x}_i, \boldsymbol{s}_i)\} = \log\ell_i + \beta_0 + \gamma_0(\boldsymbol{s}) + \sum_{j=1}^{p} x_{ij}\beta_j + \sum_{j=1}^{p} x_{ij}\gamma_j(\boldsymbol{s}).
-$$
+We consider 14868 genes (with significant spatial effects and constant effects of the explanatory variables) for the Model $g(\mu(x_i, s_i)) = \log\ell_i + \beta_0 + \gamma_0(s_i) + \sum_j x_{ij}\beta_j + \sum_j x_{ij}\gamma_j(s_i)$.
 
 ```{r}
 length(simu.results$results.varying)
@@ -137,3 +133,9 @@ for(iter in 1:ncol(coef.matrix)){
   print(p.iter)
 }
 ```
+
+<img src="https://github.com/shanyu-stat/spVC/assets/105597533/34266d65-9f4d-4700-b8b2-2e232c3011e5" width="30%" >
+<img src="https://github.com/shanyu-stat/spVC/assets/105597533/e8fee5ed-b17c-470c-8ba7-3fd8dc75e6be" width="30%" >
+<img src="https://github.com/shanyu-stat/spVC/assets/105597533/f00ad65f-685b-4dc3-a91c-45aa1700d5f8" width="30%" >
+
+
