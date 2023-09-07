@@ -96,7 +96,9 @@ For example, the results of gene1 can be extracted with the code below. For each
 simu.results$results.constant$gene1
 ```
 
-We consider 14868 genes (with significant spatial effects and constant effects of the explanatory variables) for the Model $g(\mu(x_i, s_i)) = \log\ell_i + \beta_0 + \gamma_0(s_i) + \sum_j x_{ij}\beta_j + \sum_j x_{ij}\gamma_j(s_i)$.
+Results for the full model (with spatially varying coefficients of covariates) are saved in `simu.results$results.varying`. Note that the full model is only fitted on genes with significant $\gamma_0(s_i)$ and constant effects of covariates. 
+
+Model $g(\mu(x_i, s_i)) = \log\ell_i + \beta_0 + \gamma_0(s_i) + \sum_j x_{ij}\beta_j + \sum_j x_{ij}\gamma_j(s_i)$.
 
 ```{r}
 length(simu.results$results.varying)
