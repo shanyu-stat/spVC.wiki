@@ -69,7 +69,7 @@ Tr <- as.matrix(Tr.cell$Tr)
 
 We use the generated `V` and `Tr` in the spVC modeling.
 
-# Fit the spVC models and detect spatially varying genes
+# Fit the spVC models
 
 We fit the spVC models using the function `test.spVC`. The first five parameters are used to specify inputs as introduced above. `para.cores` specifies the number of cores used for parallel computation. `filter.min.nonzero` is a filtering parameter, and only genes detected in more than `filter.min.nonzero` spots are tested.
 
@@ -77,6 +77,8 @@ We fit the spVC models using the function `test.spVC`. The first five parameters
 simu.results <- test.spVC(Y = sample, X = X, S = S, V = V, Tr = Tr,
                         para.cores = 2, filter.min.nonzero = 100)
 ```
+
+# Explain results of spVC
 
 Now, let us check the results. For convenience, we have saved the results in the package, which can be loaded using the code below.
 
@@ -104,13 +106,13 @@ $$g(\mu(x_i, s_i)) = \log\ell_i + \beta_0 + \gamma_0(s_i) + \sum_j x_{ij}\beta_j
 length(simu.results$results.varying)
 ```
 
-For example, the results of gene15030 can be extracted with the code below. 
+For example, the results of gene15030 can be extracted with the code below. For each gene, the results are summarized in a list, where `$p.value` provides the p values of $\beta_0, \beta_j, \gamma_0(s_i)$ and $\gamma_j(s_i)$.
 
 ```{r}
 simu.results$results.varying$gene15030
 ```
 
-Generates coefficient function map
+We can also use the spVC results to quantify and visualize the spatial effects. Generates coefficient function map
 
 ```{r}
 coef.matrix <- simu.results$results.varying$gene15030$coeff.gamma
