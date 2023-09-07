@@ -78,14 +78,14 @@ simu.results <- test.spVC(Y = sample, X = X, S = S, V = V, Tr = Tr,
                         para.cores = 2, filter.min.nonzero = 100)
 ```
 
-Now, let us check the results.
+Now, let us check the results. For convenience, we have saved the results in the package, which can be loaded using the code below.
 
 ```{r}
 data(simu.results)
 names(simu.results)
 ```
 
-Results for Model $g(\mu(x_i, s_i)) = \log\ell_i + \beta_0 + \gamma_0(s_i) + \sum_j x_{ij}\beta_j$.
+Results for the reduced model (without spatially varying coefficients of covariates)  Model $g(\mu(x_i, s_i)) = \log\ell_i + \beta_0 + \gamma_0(s_i) + \sum_j x_{ij}\beta_j$.
 
 ```{r}
 simu.results$results.constant$gene1
