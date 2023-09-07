@@ -66,6 +66,7 @@ Tr <- as.matrix(Tr.cell$Tr)
 ```
 <img src="https://github.com/shanyu-stat/spVC/assets/105597533/eb37f12c-3c91-4822-80ca-67349925c97f" width="40%" >
 <img src="https://github.com/shanyu-stat/spVC/assets/105597533/0096ced6-5b6e-4ac1-bc03-a80c7c004c99" width="40%" >
+
 We use the generated `V` and `Tr` in the spVC modeling.
 
 # Fit the models and detect spatially varying genes
