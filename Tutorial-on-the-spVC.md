@@ -23,8 +23,8 @@ To demonstrate the usage of spVC, we use the code below to generate a synthetic 
 
 ```{r}
 # input ----
-k <- 5000 # number of cells generated from the observed cells from the mouse cerebellum data.
-gene.size <- 5000 # number of gene for each simulation setting. In total, there are four settings.
+k <- 5000 # number of spots in the simulated data
+gene.size <- 5000 # number of genes for each gene group (four group in total as described in the spVC article)
 
 # generate random dataset ----
 data(locations)
