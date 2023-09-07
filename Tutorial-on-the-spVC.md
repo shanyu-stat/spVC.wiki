@@ -112,16 +112,25 @@ For example, the results of gene15030 can be extracted with the code below. For 
 simu.results$results.varying$gene15030
 ```
 
-We can also use the spVC results to quantify and visualize the spatial effects. Generates coefficient function map
+We can also use the spVC results to quantify and visualize the spatial effects. To this end, we need to use the `$coeff.gamma` element, which is a matrix whose first column is for $\hat\gamma_0()$ and the remaining columns are for significant $\hat\gamma_j()$. For the calculation, we need to specify the spatial locations (`coord.grid`) on which $\hat\gamma_0()$ or $\hat\gamma_j()$ is evaluated. The choice is problem-dependent; in this example, we just use a grid. `coord.grid` should be a matrix with two columns, and each row specifies one spatial location.
 
 ```{r}
-coef.matrix <- simu.results$results.varying$gene15030$coeff.gamma
 x.grid <- seq(min(mouse.cerebellum.boundary[, 1]), 
   max(mouse.cerebellum.boundary[, 1]), length.out = 50)
 y.grid <- seq(min(mouse.cerebellum.boundary[, 2]), 
   max(mouse.cerebellum.boundary[, 2]), length.out = 50)
 coord.grid <- expand.grid(x.grid, y.grid)
-gamma.grid <- eval.spVC(coef.matrix, coord.grid, V, Tr,     simu.results$BQ2.center.est)
+```
+
+Then, we calculate the spatial functions for the locations specified in `coord.grid`, based on the estimated coefficients by spVC.
+
+```{r}
+coef.matrix <- simu.results$results.varying$gene15030$coeff.gamma
+gamma.grid <- eval.spVC(coef.matrix, coord.grid, V, Tr, simu.results$BQ2.center.est)
+```
+
+
+```{r}
 names(mouse.cerebellum.boundary) = c("V1", "V2")
 
 for(iter in 1:ncol(coef.matrix)){
