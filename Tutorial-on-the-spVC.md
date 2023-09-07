@@ -34,7 +34,9 @@ head(Z)
 
 set.seed(2023)
 data.sample <- data.simulation(gene.size, k, locations, Z)
-
+```
+The simulated data is stored in the `data.sample` object, and now we have the three inputs needed by spVC. `sample` is the read count matrix where rows represent genes and columns represent cells/spots. `S` is a two column matrix where rows represent cells/spots and columns represent spatial coordinates. `Z` is the covariate matrix where rows represent cells/spots and columns represent covariates. In this example,  `Z` contains the proportions of four cell types in different spots. Note that the cell/spot order should be the same in `sample`, `S`, and `Z`.
+```{r}
 X <- data.sample$Z
 S <- data.sample$S
 sample <- data.sample$sample
