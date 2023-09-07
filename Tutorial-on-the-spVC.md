@@ -69,7 +69,7 @@ Tr <- as.matrix(Tr.cell$Tr)
 
 We use the generated `V` and `Tr` in the spVC modeling.
 
-# Fit the models and detect spatially varying genes
+# Fit the spVC models and detect spatially varying genes
 
 ```{r}
 res.model1 <- test.spVC(Y = sample, X = X, S, V, Tr,
