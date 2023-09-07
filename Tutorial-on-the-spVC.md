@@ -1,4 +1,4 @@
-# Load & Install Packages
+# Load & install packages
 
 ```{r}
 rm(list = ls())
