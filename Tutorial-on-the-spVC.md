@@ -72,6 +72,7 @@ We use the generated `V` and `Tr` in the spVC modeling.
 # Fit the spVC models and detect spatially varying genes
 
 We fit the spVC models using the function `test.spVC`. The first five parameters are used to specify inputs as introduced above. `para.cores` specifies the number of cores used for parallel computation. `filter.min.nonzero` is a filtering parameter, and only genes detected in more than `filter.min.nonzero` spots are tested.
+
 ```{r}
 simu.results <- test.spVC(Y = sample, X = X, S = S, V = V, Tr = Tr,
                         para.cores = 2, filter.min.nonzero = 100)
