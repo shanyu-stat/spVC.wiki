@@ -58,6 +58,7 @@ plot(S[, 1], S[, 2], pch = ".")
 
 # Here, we load the pre-calculated boundary which is stored in the package.
 data(mouse.cerebellum.boundary)
+
 # step 3: TriMesh is used to create triangulation.
 Tr.cell <- TriMesh(mouse.cerebellum.boundary, n = 2)
 V <- as.matrix(Tr.cell$V)
