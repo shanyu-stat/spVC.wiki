@@ -19,7 +19,7 @@ library(colorRamps)
 
 # Generate random samples
 
-In this section, we use the observed locations and cell-type proportions from human cortex data to simulate random samples for simulation studies.
+To demonstrate the usage of spVC, we use the code below to generate a synthetic spatial transcriptomics dataset. The observed spatial locations and spot-level covariates (cell-type proportions in this example) were sampled from a real dataset. 
 
 ```{r}
 # input ----
