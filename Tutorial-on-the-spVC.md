@@ -98,13 +98,13 @@ simu.results$results.constant$gene1
 
 Results for the full model (with spatially varying coefficients of covariates) are saved in `simu.results$results.varying`. Note that the full model is only fitted on genes with significant $\gamma_0(s_i)$ and constant effects of covariates. 
 
-Model $g(\mu(x_i, s_i)) = \log\ell_i + \beta_0 + \gamma_0(s_i) + \sum_j x_{ij}\beta_j + \sum_j x_{ij}\gamma_j(s_i)$.
+$$g(\mu(x_i, s_i)) = \log\ell_i + \beta_0 + \gamma_0(s_i) + \sum_j x_{ij}\beta_j + \sum_j x_{ij}\gamma_j(s_i).$$
 
 ```{r}
 length(simu.results$results.varying)
 ```
 
-Model fitting and testing results of gene 15030
+For example, the results of gene15030 can be extracted with the code below. 
 
 ```{r}
 simu.results$results.varying$gene15030
