@@ -44,8 +44,9 @@ sample <- data.sample$sample
 
 # Construct triangulation to fit the spVC model
 
+spVC uses bivariate spline over triangulation (BPST) in its estimation process, so we need to create a triangulation of the spatial domain befpre running spVC. We use the simulated data as an example to introduce how to prepare the triangulation.
 ```{r}
-# boundary and triangulation for bivariate spline over triangulation
+# boundary and triangulation for BPST
 
 # step 1: Plot cell locations.
 plot(S[, 1], S[, 2], pch = ".")
@@ -55,7 +56,7 @@ plot(S[, 1], S[, 2], pch = ".")
 # mouse.cerebellum.boundary <- S[boundary.idx$ind[order(boundary.idx$order)], ]
 # points(mouse.cerebellum.boundary, type = "l", col = "blue")
 
-# Here, we load our boundary.
+# Here, we load the pre-calculated boundary which is stored in the package.
 data(mouse.cerebellum.boundary)
 # step 3: TriMesh is used to create triangulation.
 Tr.cell <- TriMesh(mouse.cerebellum.boundary, n = 2)
