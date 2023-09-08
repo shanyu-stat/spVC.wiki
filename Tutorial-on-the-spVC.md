@@ -44,7 +44,7 @@ sample <- data.sample$sample
 
 # Construct triangulation to fit the spVC model
 
-spVC uses bivariate spline over triangulation (BPST) in its estimation process, so we need to create a triangulation of the spatial domain befpre running spVC. We use the simulated data as an example to introduce how to prepare the triangulation. Note that `identify` is an interactive function. We need to pick and click the points of boundary, and then use `esc` to finish the interactive process. Watch the following video illustrating the process.
+spVC uses bivariate spline over triangulation (BPST) in its estimation process, so we need to create a triangulation of the spatial domain before running spVC. We use the simulated data as an example to introduce how to prepare the triangulation. Note that `identify` is an interactive function. We need to pick and click the points of boundary in the counterclockwise/clockwise order and then use `esc` to finish the interactive process. Please refer to the video below for a visual demonstration of this procedure.
 ```{r}
 # boundary and triangulation for BPST
 
@@ -60,7 +60,7 @@ points(mouse.cerebellum.boundary, type = "l", col = "blue")
 
 https://github.com/shanyu-stat/spVC/assets/105597533/0bae8616-2570-47ca-b6ee-4adb7938b457
 
-Here, we load the pre-calculated boundary which is stored in the package. 
+Here, we load the pre-calculated boundary, which is stored in the package. 
 ```{r}
 data(mouse.cerebellum.boundary)
 ```
