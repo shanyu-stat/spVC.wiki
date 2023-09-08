@@ -44,7 +44,7 @@ sample <- data.sample$sample
 
 # Construct triangulation to fit the spVC model
 
-spVC uses bivariate spline over triangulation (BPST) in its estimation process, so we need to create a triangulation of the spatial domain befpre running spVC. We use the simulated data as an example to introduce how to prepare the triangulation.
+spVC uses bivariate spline over triangulation (BPST) in its estimation process, so we need to create a triangulation of the spatial domain befpre running spVC. We use the simulated data as an example to introduce how to prepare the triangulation. Note that `identify` is an interactive function. We need to pick and click the points of boundary, and then use `esc` to finish the interactive process. Watch the following video illustrating the process.
 ```{r}
 # boundary and triangulation for BPST
 
@@ -52,19 +52,26 @@ spVC uses bivariate spline over triangulation (BPST) in its estimation process, 
 plot(S[, 1], S[, 2], pch = ".")
 
 # step 2: use identify() function to identify the boundary.
-# boundary.idx <- identify(S, order = TRUE)
-# mouse.cerebellum.boundary <- S[boundary.idx$ind[order(boundary.idx$order)], ]
-# points(mouse.cerebellum.boundary, type = "l", col = "blue")
+boundary.idx <- identify(S, order = TRUE)
+mouse.cerebellum.boundary <- S[boundary.idx$ind[order(boundary.idx$order)], ]
+points(mouse.cerebellum.boundary, type = "l", col = "blue")
+```
+<img src="https://github.com/shanyu-stat/spVC/assets/105597533/eb37f12c-3c91-4822-80ca-67349925c97f" width="40%" >
 
-# Here, we load the pre-calculated boundary which is stored in the package.
+https://github.com/shanyu-stat/spVC/assets/105597533/0bae8616-2570-47ca-b6ee-4adb7938b457
+
+Here, we load the pre-calculated boundary which is stored in the package. 
+```{r}
 data(mouse.cerebellum.boundary)
+```
 
+In `TriMesh`, `n` is an integer parameter controlling the fineness of the triangulation and subsequent triangulation. As `n` increases the fineness increases. For the spVC testing, we recommend starting with rough triangulation. Usually, `n = 2` seems to be a good choice.
+```{r}
 # step 3: TriMesh is used to create triangulation.
 Tr.cell <- TriMesh(mouse.cerebellum.boundary, n = 2) 
 V <- as.matrix(Tr.cell$V)
 Tr <- as.matrix(Tr.cell$Tr)
 ```
-<img src="https://github.com/shanyu-stat/spVC/assets/105597533/eb37f12c-3c91-4822-80ca-67349925c97f" width="40%" >
 <img src="https://github.com/shanyu-stat/spVC/assets/105597533/0096ced6-5b6e-4ac1-bc03-a80c7c004c99" width="40%" >
 
 We use the generated `V` and `Tr` in the spVC modeling.
@@ -161,6 +168,4 @@ for(iter in 1:ncol(coef.matrix)){
 <img src="https://github.com/shanyu-stat/spVC/assets/105597533/34266d65-9f4d-4700-b8b2-2e232c3011e5" width="30%" >
 <img src="https://github.com/shanyu-stat/spVC/assets/105597533/e8fee5ed-b17c-470c-8ba7-3fd8dc75e6be" width="30%" >
 <img src="https://github.com/shanyu-stat/spVC/assets/105597533/f00ad65f-685b-4dc3-a91c-45aa1700d5f8" width="30%" >
-
-![Rotating_earth_(large)](https://github.com/shanyu-stat/spVC/assets/105597533/7edc2730-21dd-41ef-bc6d-4e24b5108ef3)
 
