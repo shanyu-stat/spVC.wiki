@@ -162,4 +162,5 @@ for(iter in 1:ncol(coef.matrix)){
 <img src="https://github.com/shanyu-stat/spVC/assets/105597533/e8fee5ed-b17c-470c-8ba7-3fd8dc75e6be" width="30%" >
 <img src="https://github.com/shanyu-stat/spVC/assets/105597533/f00ad65f-685b-4dc3-a91c-45aa1700d5f8" width="30%" >
 
+![Rotating_earth_(large)](https://github.com/shanyu-stat/spVC/assets/105597533/7edc2730-21dd-41ef-bc6d-4e24b5108ef3)
 
