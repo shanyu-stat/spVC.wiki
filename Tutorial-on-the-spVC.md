@@ -87,9 +87,9 @@ data(simu.results)
 names(simu.results)
 ```
 
-Results for the reduced model (without spatially varying coefficients of covariates) are saved in `simu.results$results.constant`. It's a list with every elements corresponding to one gene.
+Results for the reduced model (without spatially varying coefficients of covariates) are saved in `simu.results$results.constant`. It's a list with every element corresponding to one gene.
 
-$$g(\mu(x_i, s_i)) = \log\ell_i + \beta_0 + \gamma_0(s_i) + \sum_j x_{ij}\beta_j$$.
+$$g(\mu(x_i, s_i)) = \log\ell_i + \beta_0 + \gamma_0(s_i) + \sum_j x_{ij}\beta_j.$$
 
 For example, the results of gene1 can be extracted with the code below. For each gene, the results are summarized in a list, where `$p.value` provides the p values of $\beta_0, \beta_j$ and $\gamma_0(s_i)$.
 
