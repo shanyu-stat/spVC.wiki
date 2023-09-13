@@ -62,12 +62,12 @@ points(mouse.cerebellum.boundary, type = "l", col = "blue")
 
 https://github.com/shanyu-stat/spVC/assets/105597533/0bae8616-2570-47ca-b6ee-4adb7938b457
 
-Here, we load the pre-calculated boundary, which is stored in the package. 
+For the remaining of this tutorial, we load the pre-selected boundary points, which is stored in the package. 
 ```{r}
 data(mouse.cerebellum.boundary)
 ```
 
-In `TriMesh`, `n` is an integer parameter controlling the fineness of the triangulation and subsequent triangulation. As `n` increases the fineness increases. For the spVC testing, we recommend starting with rough triangulation. Usually, `n = 2` seems to be a good choice.
+Third, we need to create triangulation based on the boundary. In `TriMesh`, `n` is an integer parameter controlling the fineness of the triangulation. As `n` increases, the fineness increases. We recommend starting with rough triangulation. Usually, `n = 2` seems to be a good choice.
 ```{r}
 # step 3: TriMesh is used to create triangulation.
 Tr.cell <- TriMesh(mouse.cerebellum.boundary, n = 2) 
