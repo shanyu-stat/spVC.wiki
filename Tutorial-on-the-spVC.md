@@ -48,7 +48,8 @@ spVC uses bivariate spline over triangulation (BPST) in its estimation process, 
 ```{r}
 # step 1: Plot cell locations.
 plot(S[, 1], S[, 2], pch = ".")
-```{r}
+```
+<img src="https://github.com/shanyu-stat/spVC/assets/105597533/eb37f12c-3c91-4822-80ca-67349925c97f" width="40%" >
 
 Second, we select the boundary points of the spatial domain of interest, using the `identify` function.
 Note that `identify` is an interactive function. We need to click the selected boundary points in the counterclockwise/clockwise order and then use the esc button to finish the interactive process. Please refer to the video below for a visual demonstration of this procedure.
@@ -58,7 +59,6 @@ boundary.idx <- identify(S, order = TRUE)
 mouse.cerebellum.boundary <- S[boundary.idx$ind[order(boundary.idx$order)], ]
 points(mouse.cerebellum.boundary, type = "l", col = "blue")
 ```
-<img src="https://github.com/shanyu-stat/spVC/assets/105597533/eb37f12c-3c91-4822-80ca-67349925c97f" width="40%" >
 
 https://github.com/shanyu-stat/spVC/assets/105597533/0bae8616-2570-47ca-b6ee-4adb7938b457
 
