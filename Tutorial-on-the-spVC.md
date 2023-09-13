@@ -44,13 +44,15 @@ sample <- data.sample$sample
 
 # Construct triangulation to fit the spVC model
 
-spVC uses bivariate spline over triangulation (BPST) in its estimation process, so we need to create a triangulation of the spatial domain before running spVC. We use the simulated data as an example to introduce how to prepare the triangulation. Note that `identify` is an interactive function. We need to pick and click the points of boundary in the counterclockwise/clockwise order and then use `esc` to finish the interactive process. Please refer to the video below for a visual demonstration of this procedure.
+spVC uses bivariate spline over triangulation (BPST) in its estimation process, so we need to create a triangulation of the spatial domain before running spVC. We use the simulated data as an example to introduce how to prepare the triangulation. First, we need to visualize the spots.
 ```{r}
-# boundary and triangulation for BPST
-
 # step 1: Plot cell locations.
 plot(S[, 1], S[, 2], pch = ".")
+```{r}
 
+Second, we select the boundary points of the spatial domain of interest, using the `identify` function.
+Note that `identify` is an interactive function. We need to click the selected boundary points in the counterclockwise/clockwise order and then use the esc button to finish the interactive process. Please refer to the video below for a visual demonstration of this procedure.
+```{r}
 # step 2: use identify() function to identify the boundary.
 boundary.idx <- identify(S, order = TRUE)
 mouse.cerebellum.boundary <- S[boundary.idx$ind[order(boundary.idx$order)], ]
