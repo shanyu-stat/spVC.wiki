@@ -67,7 +67,7 @@ For the remaining of this tutorial, we load the pre-selected boundary points, wh
 data(mouse.cerebellum.boundary)
 ```
 
-Third, we need to create triangulation based on the boundary. In `TriMesh`, `n` is an integer parameter controlling the fineness of the triangulation. As `n` increases, the fineness increases. We recommend starting with rough triangulation. Usually, `n = 2` seems to be a good choice.
+Third, we need to create triangulation based on the boundary. In `TriMesh`, `n` is an integer parameter controlling the fineness of the triangulation. As `n` increases, the fineness increases. We recommend starting with rough triangulation. Usually, `n = 2` seems to be a good choice. If `TriMesh` takes more than 5 minutes to run, users can consider increasing the value of `n`.
 ```{r}
 # step 3: TriMesh is used to create triangulation.
 Tr.cell <- TriMesh(mouse.cerebellum.boundary, n = 2) 
